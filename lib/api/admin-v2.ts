@@ -20,6 +20,8 @@ export type AdminV2PerkType = "NOODLE_REFILL" | "RICE_REFILL" | "SOUP_REFILL" | 
 export type AdminV2PerkStatus = "FREE" | "PAID" | "NOT_OFFERED" | "UNKNOWN";
 export type AdminV2RamenLogVisibility = "PUBLIC" | "PRIVATE";
 export type AdminV2RevisitIntention = "OFTEN" | "SOMETIMES" | "ONCE_IS_ENOUGH";
+export type AdminV2UserStatus = "ONBOARDING" | "ACTIVE" | "SUSPENDED" | "WITHDRAW_PENDING" | "WITHDRAWN";
+export type AdminV2OAuthProvider = "KAKAO" | "GOOGLE" | "APPLE";
 
 export interface AdminV2ShopRow {
   id: string;
@@ -159,9 +161,41 @@ export type AdminV2RamenLogQuery = {
   size?: number;
 };
 
+// 탈퇴가 끝난(WITHDRAWN) 회원은 서버가 닉네임·이메일을 지워 null로 온다.
+export interface AdminV2UserRow {
+  id: string;
+  nickname: string | null;
+  email: string | null;
+  role: "USER" | "ADMIN";
+  status: AdminV2UserStatus;
+  providers: AdminV2OAuthProvider[];
+  logCount: number;
+  createdAt: string;
+  onboardingCompletedAt: string | null;
+  withdrawalRequestedAt: string | null;
+  purgeScheduledAt: string | null;
+  lastLoginAt: string | null;
+}
+
+export interface AdminV2UserDetail extends AdminV2UserRow {
+  avatarUrl: string | null;
+  bio: string | null;
+  favoriteRamenType: string | null;
+  updatedAt: string;
+  oauthAccounts: Array<{ provider: AdminV2OAuthProvider; email: string | null; linkedAt: string; lastLoginAt: string }>;
+}
+
+export type AdminV2UserQuery = {
+  keyword?: string;
+  status?: AdminV2UserStatus;
+  page?: number;
+  size?: number;
+};
+
 const SHOP_PATH = "/admin/api/v2/shops";
 const REPORT_PATH = "/admin/api/v2/reports";
 const RAMEN_LOG_PATH = "/admin/api/v2/ramen-logs";
+const USER_PATH = "/admin/api/v2/users";
 const shopPath = (id: string) => `${SHOP_PATH}/${encodeURIComponent(id)}`;
 
 export async function getAdminV2Shops(params: { keyword?: string; published?: boolean; page?: number; size?: number } = {}): Promise<AdminPage<AdminV2ShopRow>> {
@@ -214,6 +248,14 @@ export async function getAdminV2RamenLogCounts(userId: string): Promise<AdminV2R
 
 export async function deleteAdminV2RamenLog(id: string): Promise<{ closedReportCount: number }> {
   return unwrap(await apiClient<AdminV2Envelope<{ closedReportCount: number }>>(`${RAMEN_LOG_PATH}/${encodeURIComponent(id)}`, { method: "DELETE" }));
+}
+
+export async function getAdminV2Users(params: AdminV2UserQuery = {}): Promise<AdminPage<AdminV2UserRow>> {
+  return unwrap(await apiClient<AdminV2Envelope<AdminPage<AdminV2UserRow>>>(USER_PATH, { query: params }));
+}
+
+export async function getAdminV2User(id: string): Promise<AdminV2UserDetail> {
+  return unwrap(await apiClient<AdminV2Envelope<AdminV2UserDetail>>(`${USER_PATH}/${encodeURIComponent(id)}`));
 }
 
 export function readAdminV2Error(cause: unknown, fallback: string): string {

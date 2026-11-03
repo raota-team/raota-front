@@ -23,7 +23,7 @@ export const adminNavItems = [
   { href: "/admin", label: "개요", description: "오늘의 운영 상태", icon: LayoutDashboard },
   { href: "/admin/shops", label: "매장 관리", description: "공개 상태와 색인", icon: Store },
   { href: "/admin/app-shops", label: "앱 매장", description: "앱 매장·영업 정보", icon: Store },
-  { href: "/admin/users", label: "회원 관리", description: "회원·권한 조회", icon: Users },
+  { href: "/admin/users", label: "회원 관리", description: "웹·앱 회원 조회", icon: Users },
   { href: "/admin/reports", label: "제보·신고", description: "매장 정보 제보", icon: FileWarning },
   { href: "/admin/app-ramen-logs", label: "앱 라멘로그", description: "비공개 포함 기록 조회", icon: Soup },
   { href: "/admin/app-reports", label: "앱 신고", description: "기록·댓글 신고 처리", icon: NotebookPen },
