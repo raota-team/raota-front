@@ -11,7 +11,7 @@ import {
   Store,
   UtensilsCrossed,
 } from 'lucide-react';
-import { openRamenLogAppPrompt } from '@/app/components/AppPreRegisterModal';
+import { openRamenLogAppPrompt } from '@/app/components/RamenLogAppPromptModal';
 import RamenLogCard from '@/app/components/RamenLogCard';
 import RamenLogDetailModal from '@/app/components/RamenLogDetailModal';
 import { useApp } from '@/app/context/AppContext';

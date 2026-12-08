@@ -5,7 +5,7 @@ import { useCallback, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import Header from './Header';
 import Footer from './Footer';
-import AppPreRegisterModal from './AppPreRegisterModal';
+import RamenLogAppPromptModal from './RamenLogAppPromptModal';
 import GlobalScrollIndicator from './GlobalScrollIndicator';
 import { CheckCircle2, AlertCircle, Info, HelpCircle } from 'lucide-react';
 import { getMyProfile } from '@/lib/api/user';
@@ -116,7 +116,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       {!isAdminRoute && (
         <>
           <Footer />
-          <AppPreRegisterModal />
+          <RamenLogAppPromptModal />
         </>
       )}
     </div>
