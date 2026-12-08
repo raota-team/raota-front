@@ -25,7 +25,7 @@ import { useApp } from "@/app/context/AppContext";
 import { ApiClientError } from "@/lib/api/client";
 import ResilientImage from "@/app/components/ResilientImage";
 import ShopRamenLogPreview from "@/app/components/ShopRamenLogPreview";
-import { openRamenLogAppPrompt } from "@/app/components/AppPreRegisterModal";
+import { openRamenLogAppPrompt } from "@/app/components/RamenLogAppPromptModal";
 import ShopComparePanel from "@/app/components/ShopComparePanel";
 
 const ReportModal = dynamic(() => import("../../../components/ReportModal"), { ssr: false });

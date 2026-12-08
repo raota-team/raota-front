@@ -11,9 +11,8 @@ import { Do_Hyeon } from 'next/font/google';
 import { useRecentRamenLogShops } from '@/hooks/queries/useDiscovery';
 import type { RecentRamenLogShop } from '@/lib/api/ramen-logs';
 import ResilientImage from './ResilientImage';
-import UpcomingFeatures from './UpcomingFeatures';
 import { formatRamenLogDate } from './RamenLogCard';
-import { openRamenLogAppPrompt } from './AppPreRegisterModal';
+import { openRamenLogAppPrompt } from './RamenLogAppPromptModal';
 import {
   Sparkles,
   Calendar,
@@ -339,11 +338,6 @@ export default function LandingContent({
             </div>
           </div>
         </aside>
-      </div>
-
-      {/* 3. 곧 나와요: 홈 맨 아래(사용자 결정 2026.11.01) */}
-      <div className="mx-auto mt-4 max-w-7xl px-4 md:mt-8 md:px-12">
-        <UpcomingFeatures />
       </div>
     </div>
   );

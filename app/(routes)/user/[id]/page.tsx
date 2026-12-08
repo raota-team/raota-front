@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Camera, MapPin, Heart, Award, FileText, MessageSquare, X, Loader2, ArrowRight, Edit3, AlertCircle, Trash2, ChevronDown, ChevronUp, Eye, EyeOff, Shield, Mail, Smartphone } from 'lucide-react';
 import PhotoModal from '../../../components/PhotoModal';
-import { openRamenLogAppPrompt } from '../../../components/AppPreRegisterModal';
+import { openRamenLogAppPrompt } from '../../../components/RamenLogAppPromptModal';
 import { useApp } from '../../../context/AppContext';
 import {
   getMyProfile,
